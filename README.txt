@@ -1,0 +1,4 @@
+Betty's Office Arcade 2.0
+Open index.html in a browser after extracting all files together. Existing games and original external links preserved. games.html adds 12 local bilingual games with 10 rounds each. No backend/API required.
+Deploy the entire ZIP to a static hosting project (Cloudflare Pages Direct Upload), or replace static assets in your existing Workers project using its original deployment method. This ZIP does not include a Workers configuration or credentials; do not overwrite the live Worker script blindly. Keep the original ZIP as a backup.
+Game simulations are fictional. New games use several shared mechanics (knowledge puzzles, timed puzzles, persona scoring and resource simulations); no AI service, generated portraits, or server analytics. Completion badges saved locally, not cross-device. In-progress rounds reset on refresh. Human or AI is a wording challenge, not an authorship detector.
