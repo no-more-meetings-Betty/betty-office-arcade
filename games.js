@@ -123,3 +123,76 @@ Dina说日期已定，但技术尚未验证。先找？|Dina sets date; tech unv
 问项目状态。|Ask project status.~Any update on everything?~Is testing on track for Thursday? Any blockers?~Kindly provide a holistic overview.~1~针对性问题。|Targeted questions.
 给高层风险提醒。|Flag risk to executives.~We have risks.~Everything is fine for now.~Data validation is incomplete; launch may slip one week.~2~事实与影响。|Fact and impact.
 写感谢。|Say thanks.~Thanks for finding the duplicate records before launch.~Your invaluable contributions are truly appreciated.~Thanks for stuff.~0~具体贡献更有意义。|Specific contribution matters.`)}];
+
+/* Choice-led scenarios */
+const story=(id,intro,types,rows,tag)=>{const x=games.find(g=>g.id===id);Object.assign(x,{kind:'style',intro:pair(intro),types:types.map(pair),q:rows.trim().split('\n').map(line=>{const [q,a,b,c]=line.split('~');return {q:pair(q),o:[a,b,c].map(pair),weights:[0,1,2]}}),tag:pair(tag)});};
+story('ai','十条虚构职场消息，猜它更像 AI、真人同事，还是人机合作。没有标准答案，最后揭晓你的文字直觉。|Ten fictional office messages. Guess AI, human coworker, or collaboration. No answer key.',[
+'AI 雷达全开|AI Radar On|你容易联想到AI写作，但文字风格不能证明作者身份。|You often suspect AI authorship, but style is not proof.',
+'真人直觉派|Human Instinct|你更倾向相信同事的个人表达，但AI也能模拟口语与细节。|You lean toward human authorship, though AI can imitate casual details.',
+'人机混合派|Collaboration Detective|你为人机合作和不确定性保留空间。|You leave room for mixed workflows and uncertainty.'
+],`周一9:03，Teams消息：“Happy Monday! Let's align on our key priorities and drive meaningful outcomes this week.”|Monday 9:03, Teams: “Happy Monday! Let's align on our key priorities and drive meaningful outcomes this week.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+9:20，老板转发：“Can you take a look at this before noon? thx”|9:20, boss forwards: “Can you take a look at this before noon? thx”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+10点，项目更新：“Testing is complete for 3 of 5 files. The remaining two are blocked by missing access.”|10 AM update: “Testing is complete for 3 of 5 files. The remaining two are blocked by missing access.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+11点，会议纪要：“Key takeaways: alignment, ownership, and execution. Next steps will be shared shortly.”|11 AM notes: “Key takeaways: alignment, ownership, and execution. Next steps will be shared shortly.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+午餐时：“Sorry just saw this. I was on back-to-back calls.”|Lunch reply: “Sorry just saw this. I was on back-to-back calls.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+下午1点：“I appreciate your thoughtful feedback. I will incorporate it into the revised deliverable.”|1 PM: “I appreciate your thoughtful feedback. I will incorporate it into the revised deliverable.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+2点，风险提醒：“Small flag: the June numbers don't tie to the source. I’m checking with Finance.”|2 PM risk flag: “Small flag: the June numbers don't tie to the source. I’m checking with Finance.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+3点，会议邀请：“This discussion will foster cross-functional collaboration and enable informed decision-making.”|3 PM invite: “This discussion will foster cross-functional collaboration and enable informed decision-making.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+4点：“Could we move this to Thursday? Wednesday is getting a little ridiculous.”|4 PM: “Could we move this to Thursday? Wednesday is getting a little ridiculous.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure
+5点：“Thanks, everyone. Mia owns the draft, I’ll review it Tuesday, and we'll decide Friday.”|5 PM: “Thanks, everyone. Mia owns the draft, I’ll review it Tuesday, and we'll decide Friday.”~AI 写的|AI~同事写的|Human~人机合作或不确定|Mixed or unsure`,'文字直觉|Writing instincts');
+story('escape','周五4:45，准备关电脑，却遇到十个办公室小插曲。看看你怎样下班。|Friday 4:45. Ten office surprises stand between you and the weekend.',[
+'准点消失大师|On-time Escape Artist|你倾向保护自己的下班边界。|You protect your evening boundaries.',
+'温柔收尾派|Graceful Closer|你倾向兼顾关系与交接。|You balance relationships and handoffs.',
+'最后一刻救火队|Last-minute Firefighter|你倾向处理遗留问题，周五可能更长。|You tackle loose ends, even if Friday runs long.'
+],`4:45，电脑刚要合上，Teams弹出 Quick call?|4:45: Teams says Quick call?~问能否周一聊|Ask if Monday works~问具体议题|Ask for the topic~马上加入|Join immediately
+对方说只是想确认周报。|They only want to confirm the weekly report.~发链接|Send link~简短解释|Brief explanation~一起过文件|Review together
+4:50，老板转来没有正文的邮件。|4:50: Boss forwards an email with no message.~周一再看|Read Monday~确认是否紧急|Check urgency~研究邮件链|Investigate thread
+同事邀请你参加5点optional会。|A coworker invites you to a 5 PM optional call.~拒绝|Decline~请人分享结论|Ask for notes~参加|Join
+你想起周一交付还有一项没完成。|One Monday deliverable remains unfinished.~安排周一时间|Block Monday time~提醒相关人|Send a heads-up~今晚做完|Finish tonight
+电梯门快关了，手机响了。|Elevator doors are closing. Phone rings.~让它响|Let it ring~查看是否紧急|Check urgency~接起来|Answer
+出了楼，同事问能否帮忙改一页PPT。|Outside, someone asks for help with a slide.~下周再说|Defer~给一句建议|Offer one tip~打开电脑|Open laptop
+车站里想起没设周一提醒。|At the station you remember a missing Monday reminder.~相信记忆|Trust memory~加提醒|Set reminder~检查所有待办|Review all tasks
+到家收到一条FYI。|At home you receive an FYI.~关闭通知|Mute notifications~扫一眼|Glance~回复跟进|Reply and follow up
+周五最后的仪式是？|Your final Friday ritual?~切换生活模式|Switch to life mode~写一句总结|Write one wrap-up line~准备下周|Prepare next week`,'下班剧情|Friday adventure');
+story('detective','Atlas项目突然叫停。你负责调查，选择自己的调查路径。|Atlas launch is halted. Choose your investigative approach.',[
+'证据猎人|Evidence Hunter|你倾向用可验证事实还原事件。|You reconstruct events through evidence.',
+'人心侦探|People Detective|你倾向理解不同角色的动机和信息差。|You explore perspectives and incentives.',
+'系统修复师|Systems Fixer|你倾向寻找流程断点与改进机会。|You seek process failures and repairs.'
+],`收到叫停通知，先打开哪份文件？|The launch is halted. Which file first?~测试报告|Test report~团队群聊|Team chat~流程图|Process map
+发现测试用的是旧版本，接下来？|Testing used an old version. Next?~追查版本记录|Trace versions~约测试负责人|Talk to test lead~检查交接机制|Inspect handoffs
+经理说通知了所有人，但群里无人回应。|Manager says everyone was notified, but nobody replied.~查送达记录|Check delivery logs~问收件人|Ask recipients~检查确认机制|Inspect acknowledgements
+风险单依然是绿色。|Risk log remains green.~对照更新时间|Compare timestamps~了解谁不愿改状态|Explore reluctance~复核状态定义|Review status rules
+老板要初步结论。|Boss wants preliminary findings.~已确认事实|Verified facts~各方说法|Competing accounts~流程断点|Process gaps
+同事私下说自己早就提醒过。|A coworker says they warned everyone.~索取原始记录|Request records~了解为何没升级|Explore hesitation~检查升级渠道|Review escalation
+审批人只见过绿色汇报。|Approver saw only a green report.~找遗漏证据|Find missing evidence~了解当时判断|Understand reasoning~重设审批输入|Redesign inputs
+大家开始担心被追责。|People begin to fear blame.~区分事实和推测|Separate facts from guesses~听各方补充|Hear perspectives~聚焦机制修复|Focus on repair
+只能优先改一项。|Prioritize one improvement.~版本追溯|Version traceability~跨组沟通|Cross-team communication~上线门槛|Release gates
+给最终报告选标题。|Choose the final report title.~事件时间线|Timeline~我们各自看见什么|What each team saw~下一次如何不重演|Preventing a repeat`,'调查风格|Investigation style');
+story('decode','从项目启动到最终汇报，看看你怎样理解老板的弦外之音。|Follow a project from kickoff to final update and discover your communication style.',[
+'直球澄清派|Direct Clarifier|你倾向明确问题与决定。|You seek explicit questions and decisions.',
+'关系读图派|Context Reader|你倾向关注语境与隐含顾虑。|You pay attention to context and concerns.',
+'行动翻译派|Action Translator|你倾向把反馈变成下一步行动。|You translate feedback into actions.'
+],`启动会：This is a good start.|Kickoff: This is a good start.~问哪里还不够|Ask what is missing~观察老板关注谁|Notice whose views matter~提出下一版计划|Propose next draft
+第二版：Can you help me understand the rationale?|Draft two: Can you help me understand the rationale?~确认哪项假设|Clarify assumption~了解背后顾虑|Explore concern~准备依据和选项|Prepare evidence
+讨论热起来：Let's take this offline.|Debate: Let's take this offline.~确认需要什么决定|Clarify decision~私下了解意见|Explore views privately~约后续时间|Schedule follow-up
+会后：Who else needs to be comfortable?|Afterward: Who else needs to be comfortable?~确认决定权|Clarify authority~画关系图|Map stakeholders~安排逐个对齐|Plan alignment
+下一次汇报：Let's not boil the ocean.|Next update: Let's not boil the ocean.~问范围边界|Ask scope boundaries~理解资源压力|Explore constraints~缩小交付范围|Narrow deliverable
+发现风险：I don't want us to surprise leadership.|Risk: I don't want us to surprise leadership.~确认升级时机|Clarify escalation~了解高层关心什么|Explore leadership concerns~准备风险预警|Draft risk alert
+状态变黄：What would it take to get to green?|Amber status: What would it take to get to green?~明确绿灯标准|Clarify criteria~了解团队顾虑|Explore team constraints~列资源与时间|List resources and dates
+临近截止：Let's revisit the sequencing.|Near deadline: Let's revisit the sequencing.~确认优先级|Clarify priorities~了解新压力|Explore pressures~提出两套时间表|Offer schedules
+高层会上：Is this a decision or an FYI?|Executive meeting: Is this a decision or an FYI?~明确待决事项|State decision~判断谁未对齐|Identify concerns~给出下一步|Offer actions
+散会后老板只回了Thanks。|Afterward the boss replies only Thanks.~确认是否有待办|Clarify open items~不急着解读|Avoid overreading~记录决定继续推进|Record and proceed`,'沟通风格|Communication style');
+story('power','你刚加入新团队，需要推动跨部门项目。组织图只是第一条线索。|You join a new team and must drive a cross-functional project.',[
+'正式授权派|Mandate Mapper|你倾向确认职责与决策边界。|You clarify mandates and boundaries.',
+'非正式网络派|Network Navigator|你倾向通过关系发现真实影响力。|You find influence through relationships.',
+'交付联盟派|Coalition Builder|你倾向通过共同目标建立联盟。|You build alliances around outcomes.'
+],`第一天经理给你组织图。|Day one: manager shares an org chart.~标出审批人|Mark approval owners~约老同事|Meet experienced colleague~找关键交付|Identify deliverables
+Ava管预算，Ben管技术，Chen管风险，Dina管交付。先找谁？|Ava owns budget, Ben tech, Chen risk, Dina delivery. Who first?~Ava确认授权|Ava for mandate~Ben了解影响力|Ben for influence~Dina了解依赖|Dina for dependencies
+会上都点头，散会没人行动。|Everyone nods but nobody acts.~明确决定人|Clarify owner~私下问顾虑|Ask privately~发行动清单|Send action list
+没有头衔的同事总被人咨询。|A colleague without a title is consulted by everyone.~确认正式职责|Clarify role~约咖啡|Invite for coffee~邀请参与试点|Invite to pilot
+预算批准，技术组没行动。|Funding approved; tech has not moved.~确认责任|Clarify accountability~了解技术组压力|Explore pressures~提出小试点|Propose pilot
+Chen提出风险异议。|Chen raises a risk concern.~确认风险接受权限|Clarify acceptance authority~了解底线|Understand red line~提出缓解方案|Offer mitigation
+Dina说日期不能改。|Dina says date cannot change.~确认谁能改|Clarify authority~了解背后承诺|Explore commitments~调整交付范围|Adjust scope
+高层突然要求汇报。|Leadership requests an update.~说明待决事项|State decisions~说明各方立场|Explain perspectives~呈现可行路径|Present paths
+有人建议绕过负责人。|Someone suggests bypassing an owner.~确认授权|Confirm authorization~了解关系卡点|Explore friction~组织共同讨论|Invite joint discussion
+项目推进，你最想留下什么？|Project moves forward. What legacy?~清晰决策地图|Decision map~可靠关系网|Trusted network~可复用协作模式|Repeatable collaboration`,'影响力风格|Influence style');
