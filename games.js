@@ -341,3 +341,7 @@ default:return '';
 }}
 const originalArcadeArt=arcadeArt;
 arcadeArt=function(id,mark=''){const theme=arcadeThemes[id];if(!theme)return originalArcadeArt(id,mark);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" role="img" aria-label="Original game scene"><rect width="300" height="180" fill="'+theme[0]+'"/>'+arcadeScene(id)+'</svg>'};
+
+/* Illustrated raster assets are optional; keep the original SVG as a reliable fallback. */
+function arcadeAssetPath(id,ending=''){if(!Object.prototype.hasOwnProperty.call(arcadeThemes,id))return '';if(id==='battery'&&['full','save','low','empty'].includes(ending))return '/art/battery-'+ending+'.webp';return '/art/'+id+'.webp'}
+function arcadeIllustration(id,mark='',ending=''){const asset=arcadeAssetPath(id,ending),fallback=arcadeArt(id,mark);if(!asset)return fallback;return '<span class="illustration-stack"><img class="game-illustration" src="'+asset+'" alt="" decoding="async" onerror="this.remove()" onload="this.nextElementSibling.hidden=true"><span class="illustration-fallback">'+fallback+'</span></span>'}
