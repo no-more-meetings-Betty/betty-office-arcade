@@ -6,3 +6,26 @@
 :root{--paper:#f3ebda;--cream:#fffaf0;--ink:#263a30;--red:#9e3f30}
 main{max-width:800px;padding:24px 20px 54px}header{letter-spacing:1.6px} .panel{border-width:2px;box-shadow:4px 4px 0 var(--ink);padding:20px} .vector-art{padding:0;overflow:hidden;line-height:0;background:#edc75d}.vector-art svg{width:100%;height:auto;max-height:265px;display:block}.question-panel{padding:0;overflow:hidden}.question-panel h2{padding:18px;margin:0;line-height:1.5;font-size:22px}.question-art{height:104px;overflow:hidden;border-bottom:2px solid var(--ink);background:#edc75d}.question-art svg{display:block;width:100%;height:100%;object-fit:contain}.opts button{padding:14px 16px;line-height:1.5;border-radius:3px}.opts button:hover{background:#f4df9e}#resultCard{padding:18px}#resultCard h2{font-size:clamp(26px,6vw,38px);margin:18px 0 10px;overflow-wrap:anywhere}details{border:1px solid #b9b39c;background:#fffaf0;padding:12px;margin:10px 0;text-align:left}summary{cursor:pointer;line-height:1.5}details[open] summary{margin-bottom:12px} .actions button{min-height:44px}.stats div{overflow-wrap:anywhere}.muted{line-height:1.6}
 @media(max-width:420px){main{padding:16px 12px 40px}.panel{padding:14px}.question-panel{padding:0}.question-panel h2{font-size:19px;padding:14px}.question-art{height:88px}#resultCard{padding:12px}.actions{gap:8px}.actions button{flex:1 1 40%}.opts button{font-size:15px}.vector-art svg{max-height:205px}}
+
+/* Individual game art direction. Animal game deliberately excluded. */
+body[data-arcade-theme="detective"]{--paper:#d9d6ce;--ink:#242c32;--cream:#f3e9d2;--red:#934b38;--yellow:#d5c49e}
+body[data-arcade-theme="calendar"]{--paper:#dce4e9;--ink:#202f46;--cream:#f0f5e8;--red:#304e72;--yellow:#f1c655}
+body[data-arcade-theme="decode"]{--paper:#f9e6ad;--ink:#292a29;--cream:#fff4d7;--red:#a72e35;--yellow:#f4d66d}
+body[data-arcade-theme="ceo"]{--paper:#e7dbc0;--ink:#294b3b;--cream:#fff4d7;--red:#38624f;--yellow:#d7b46a}
+body[data-arcade-theme="eq"]{--paper:#efded0;--ink:#40352e;--cream:#fff2df;--red:#9b493a;--yellow:#dbb7a0}
+body[data-arcade-theme="escape"]{--paper:#dce5df;--ink:#294d46;--cream:#f9efdc;--red:#47766e;--yellow:#c1d2cb}
+body[data-arcade-theme="salary"]{--paper:#e3e8d7;--ink:#284b37;--cream:#f9f6e6;--red:#375b43;--yellow:#ccd5b6}
+body[data-arcade-theme="power"]{--paper:#d5ddd1;--ink:#263a36;--cream:#f4e7cb;--red:#8c4c37;--yellow:#d6bb86}
+body[data-arcade-theme="battery"]{--paper:#f4e5e3;--ink:#594b4a;--cream:#fff8ef;--red:#a65b70;--yellow:#e8c9ca}
+body[data-arcade-theme="interview"]{--paper:#e9e0d4;--ink:#453a34;--cream:#fff2dc;--red:#984d3a;--yellow:#d4bda6}
+body[data-arcade-theme="ai"]{--paper:#d9e5df;--ink:#244d58;--cream:#edf2df;--red:#92502b;--yellow:#d8bd93}
+body[data-arcade-theme]:not([data-arcade-theme=""]) .theme-label{color:var(--red);font-size:11px;letter-spacing:2px;font-weight:900;margin-top:14px;padding-bottom:8px;border-bottom:1px solid currentColor}
+body[data-arcade-theme]:not([data-arcade-theme=""]) .question-art{height:clamp(100px,23vw,160px);background:var(--paper)}
+body[data-arcade-theme]:not([data-arcade-theme=""]) .question-art svg{object-fit:contain}
+body[data-arcade-theme="calendar"] #resultCard,body[data-arcade-theme="ai"] #resultCard,body[data-arcade-theme="escape"] #resultCard{border-style:solid;font-family:monospace}
+body[data-arcade-theme="salary"] #resultCard{border:5px double var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+body[data-arcade-theme="detective"] #resultCard,body[data-arcade-theme="interview"] #resultCard{box-shadow:6px 6px 0 var(--ink)}
+body[data-arcade-theme="battery"] #resultCard{border-radius:14px;box-shadow:3px 3px 0 #a65b7060}
+body[data-arcade-theme="battery"] .opts button{border-radius:12px}
+body[data-arcade-theme="decode"] .opts button{border-radius:14px 14px 14px 2px}
+body[data-arcade-theme="eq"] #resultCard{border:3px double var(--ink)}
