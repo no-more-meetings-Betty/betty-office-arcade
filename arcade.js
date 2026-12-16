@@ -1,3 +1,11 @@
+const endingMotifs={detective:['🔎','🗣️','⚙️'],decode:['🎯','🧩','📋'],power:['📜','🕸️','🤝'],escape:['🚪','🌇','🧯'],ceo:['💰','🛟','💬'],salary:['💵','📈','⏳'],interview:['📁','🤝','🔭'],calendar:['📅','✂️','🛡️','💀','🦊'],ai:['🤖','✍️','🧠'],eq:['💬','🤝','🧱'],battery:['🔋','🔌','🪫','💤']};
+function endingVector(id,ending){const k=id==='battery'?['full','save','low','empty'].indexOf(ending):Number(ending),i=Math.max(0,k),theme=arcadeThemes[id],motif=endingMotifs[id]?.[i]||'★',ink='#263a30',colors=['#dca96a','#84ada6','#b8a1c8','#c77c72','#a6b87d'],accent=colors[i%colors.length],bg=theme?.[1]||'#fff4d7';const scenes=[
+'<path d="M35 212V58H325V212" fill="none" stroke-width="5"/><path d="M35 95H325M85 58V95M275 58V95" opacity=".55"/><path d="M22 212H338L315 239H45Z" fill="'+accent+'"/>',
+'<circle cx="180" cy="134" r="106" fill="'+accent+'" opacity=".35"/><path d="M28 220Q72 157 115 220M245 220Q288 157 332 220" fill="'+accent+'"/><circle cx="73" cy="166" r="25" fill="'+bg+'"/><circle cx="287" cy="166" r="25" fill="'+bg+'"/>',
+'<path d="M20 225H340M30 225V170H75V140H115V105H155" fill="none" stroke-width="5"/><path d="M275 225V95L319 51" fill="none" stroke-width="5"/><path d="M290 51H319V80" fill="none" stroke-width="5"/>',
+'<path d="M20 220L80 65L130 220M230 220L280 65L340 220" fill="'+accent+'" opacity=".45"/><path d="M20 220H340" stroke-width="5"/>',
+'<path d="M20 220Q100 110 180 220Q260 110 340 220" fill="'+accent+'" opacity=".5"/><path d="M30 50L330 210M330 50L30 210" opacity=".25"/>'];return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img"><rect width="360" height="260" fill="'+bg+'"/><g stroke="'+ink+'" stroke-width="3" stroke-linejoin="round">'+scenes[i%5]+'<circle cx="180" cy="125" r="77" fill="'+accent+'"/><circle cx="180" cy="125" r="65" fill="#fff8e7"/><path d="M130 207H230L218 233H142Z" fill="'+accent+'"/></g><text x="180" y="147" text-anchor="middle" font-family="sans-serif" font-size="80">'+motif+'</text><text x="180" y="226" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="12" fill="'+ink+'">TYPE '+String(i+1).padStart(2,'0')+'</text><path d="M14 14H346V246H14Z" fill="none" stroke="'+ink+'" stroke-width="2"/></svg>'}
+function endingHasPhoto(id,ending){return (['ai','eq'].includes(id)&&/^[012]$/.test(ending))||(id==='battery'&&['full','save','low','empty'].includes(ending))}
 // Shared catalogue, passport and portable result cards
 const Arcade=(()=>{
 const items=[
@@ -48,10 +56,10 @@ function lobby(mood){
  const stamps=records(),count=Object.keys(stamps).length;
  const d=new Date(),daily=items[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%13][0];
  const cards=items.map(([id,cat,icon,zh,eng,c,e,url],i)=>`<a class="ticket" data-mood="${cat}" href="${link(id)}" ${url?'target="_blank" rel="noopener"':''} ${mood&&cat!==mood?'hidden':''}>
- <div class="scene">${illustration(id)}${stamps[id]?`<b>✓ ${t('已盖章','Stamped')}</b>`:''}</div>
+ <div class="scene" aria-hidden="true">${illustration(id)}${stamps[id]?`<b>✓ ${t('已盖章','Stamped')}</b>`:''}</div>
  <div class="caption"><small>${url?t('站外经典 ↗','Classic ↗'):t(...moods[cat])+' · '+(id==='survivor'?Q.length:games.find(a=>a.id===id).q.length)+t('题',' Qs')}</small>
  <h3>${name(id)}</h3><p>${t(c,e)}</p><strong>${stamps[id]?t('再来一次','Replay'):t('开始玩','Play')} <span>${url?'↗':'→'}</span></strong></div></a>`).join('');
- return `<section class="pick"><div class="pitch"><small>★ BETTY’S PICK　 /　 ${t('10题 · 约2分钟','10 choices · 2 min')}</small>
+ return `<section class="pick"><div class="pitch"><small>★ BETTY&#39;S PICK　 /　 ${t('10题 · 约2分钟','10 Qs · 2 min')}</small>
  <h1>${t('你能准时下班吗？','Can you leave on time?')}</h1><p>${t('周五 4:45，你正准备关电脑。','Friday, 4:45. You’re about to log off.')}</p>
  <div class="launch"><a class="btn" href="${link('escape')}">${t('开始挑战','Play now')}　→</a><button id="shuffle">${t('随便玩一个','Surprise me')}</button></div></div>
  <div class="poster">${poster()}</div></section>
@@ -113,7 +121,7 @@ function result(id,title,detail=''){
  ${detail?`<b>${esc(detail)}</b>`:''}
  ${bonus?`<b>★ ${t('隐藏结局','Secret ending')} · ${id==='calendar'?t('已解锁','Unlocked'):esc(bonus)}</b>`:''}
  ${quips[id]?`<p>${t(...quips[id])}</p>`:''}
- <div class="extras"><button data-export="${id}">${t('保存竖版卡','Save card')}</button><button data-invite="${id}">${t('挑战好友','Invite a friend')}</button><a href="/?passport=1&lang=${en()?'en':'zh'}">${t('看护照','Passport')} →</a></div><output></output></div>`
+ <div class="extras"><button data-export="${id}">${t('看竖版卡','View card')}</button><button data-invite="${id}">${t('挑战好友','Invite a friend')}</button><a href="/?passport=1&lang=${en()?'en':'zh'}">${t('看护照','Passport')} →</a></div><output></output></div>`
 }
 function passport(){
  const data=records(),count=Object.keys(data).length;
@@ -130,7 +138,7 @@ function passport(){
 }
 function updateHeader(){
  const header=document.querySelector('header'),home=document.querySelector('#homeLink')||header.firstElementChild;
- home.innerHTML='<span>BETTY’S</span> OFFICE ARCADE';
+ home.innerHTML='<span>BETTY&#39;S</span> OFFICE ARCADE';
  home.className='brand';if(home.tagName==='A')home.href='/?lang='+(en()?'en':'zh');
  document.getElementById('panic').textContent=t('老板来了','Boss key')
 }
@@ -157,7 +165,7 @@ function disguise(){
 document.querySelector('#lang').insertAdjacentHTML('beforebegin','<button id="panic" title="Esc"></button>');
 document.body.insertAdjacentHTML('beforeend','<dialog id="sheet"></dialog>');
 document.getElementById('panic').onclick=disguise;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat){e.preventDefault();disguise()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat){const preview=document.querySelector('.cardview[open]');if(preview)preview.close();e.preventDefault();disguise()}});
 document.addEventListener('submit',e=>{
  const id=e.target.dataset.log;if(!id)return;e.preventDefault();
  const input=e.target.querySelector('input'),title=input.value.trim();if(!title)return;
@@ -194,11 +202,11 @@ async function exportCard(id,r){
  const c=document.createElement('canvas');c.width=900;c.height=1200;
  const x=c.getContext('2d'),ink='#243a30',red='#983e2e',paper='#fff8e5';
  function rect(l,u,w,h,f){x.fillStyle=f;x.fillRect(l,u,w,h)}
- function label(s,y,size,color=ink,max=780,left=450,align='center',family='sans-serif'){
+ function label(s,y,size,color=ink,max=780,left=450,align='center',family='system-ui,sans-serif'){
  x.fillStyle=color;x.font='bold '+size+'px '+family;x.textAlign=align;x.fillText(s,left,y,max)
  }
  rect(0,0,900,1200,'#f1e5cd');rect(26,26,848,1148,ink);rect(33,33,834,1134,paper);
- label('BETTY’S  OFFICE ARCADE',96,48,red,785,450,'center','Georgia');
+ label('BETTY&#39;S  OFFICE ARCADE',96,48,red,785,450,'center','Georgia');
  label(name(id),152,32);
  const animal=id==='animal',classic=['ladder','hero','survivor'].includes(id);
  const ending=r.ending||'0';
@@ -227,7 +235,16 @@ async function exportCard(id,r){
  for(let i=0;i<1369;i++)if(grid.charCodeAt(i>>3)&(128>>(i%8)))rect(653+i%37*4,979+Math.floor(i/37)*4,4,4,'#000');
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
  if(!blob)throw Error('PNG');
- const a=document.createElement('a');a.download=id+'-betty.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ const a=document.createElement('a');a.download=id+'-betty.png';a.href=URL.createObjectURL(blob);const preview=document.createElement('dialog');
+ preview.className='cardview';
+ const pic=new Image();pic.src=a.href;pic.alt=name(id)+' · '+r.title;
+ const close=document.createElement('button');
+ close.textContent=t('关闭','Close');close.onclick=()=>preview.close();
+ a.className='btn';a.textContent=t('下载图片','Download');
+ const hint=document.createElement('p');hint.textContent=t('手机也可以长按图片保存','On mobile, hold the image to save.');
+ preview.append(pic,hint,a,close);
+ preview.onclose=()=>{URL.revokeObjectURL(a.href);preview.remove()};
+ document.body.append(preview);preview.showModal()
 }
 return {lobby,result,passport,updateHeader};
 })();

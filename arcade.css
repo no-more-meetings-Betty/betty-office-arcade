@@ -91,3 +91,12 @@ nav button{font-size:13px;padding:6px 1px;min-height:38px}
 }
 @media(max-width:360px){.launch{gap:2px}.launch>*{font-size:13px}.lobby h1{font-size:25px}.caption h3{font-size:16px}}
 
+.cardview{padding:12px 12px 16px;text-align:center;border:2px solid var(--ink);background:var(--cream);color:var(--ink);width:min(96vw,490px);max-height:96dvh}
+.cardview::backdrop{background:#142b27c9}
+.cardview img{display:block;margin:auto;max-width:100%;max-height:71dvh}
+.cardview p{margin:7px 0;font-size:14px}
+.cardview button,.cardview a.btn{font-size:14px;margin:0 5px;padding:9px 15px}
+.cardview button{background:var(--cream)}
+body:has(.cardview[open]){overflow:hidden}
+@media(max-width:360px){.lobby .pitch small{font-size:10px;letter-spacing:.45px}}
+
