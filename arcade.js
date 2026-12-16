@@ -115,13 +115,15 @@ const quips={
  hero:['你的超能力暂时不接受会议邀请。','Your superpower is declining invites.']
 };
 function result(id,title,detail=''){
+ if(id==='animal')detail=t('超能力 · ','Superpower · ')+animalResult().p[5+en()];
+ if(id==='eq')detail=t('超能力 · ','Strength · ')+eqProfiles[eqRank()[0].i][1+en()];
  const s=secrets[id],bonus=id==='calendar'?(+characterEnding()>=3?title:''):s&&answers[0]===s[0]&&answers.at(-1)===s[1]?t(s[2],s[3]):'';
  const persisted=stamp(id,title,bonus,detail);
  return `<div class="reward"><small>✦ ${persisted?t('护照已盖章','Passport stamped'):t('浏览器未保存进度','Storage unavailable')}</small>
  ${detail?`<b>${esc(detail)}</b>`:''}
  ${bonus?`<b>★ ${t('隐藏结局','Secret ending')} · ${id==='calendar'?t('已解锁','Unlocked'):esc(bonus)}</b>`:''}
  ${quips[id]?`<p>${t(...quips[id])}</p>`:''}
- <div class="extras"><button data-export="${id}">${t('看竖版卡','View card')}</button><button data-invite="${id}">${t('挑战好友','Invite a friend')}</button><a href="/?passport=1&lang=${en()?'en':'zh'}">${t('看护照','Passport')} →</a></div><output></output></div>`
+ <div class="extras"><button data-export="${id}">${t('看结果卡','View card')}</button><button data-invite="${id}">${t('挑战好友','Invite a friend')}</button><a href="/?passport=1&lang=${en()?'en':'zh'}">${t('看护照','Passport')} →</a></div><output></output></div>`
 }
 function passport(){
  const data=records(),count=Object.keys(data).length;
@@ -133,7 +135,7 @@ function passport(){
  <h3>${name(id)}</h3>${rec?`<b>${esc(rec.title||t('已通关 · 重玩可补录结局','Played · Replay for result'))}</b><div>${esc(rec.detail||'')}</div>${rec.found?`<p>★ ${esc(rec.found)}</p>`:''}`:''}
  <a href="${link(id)}" ${url?'target="_blank" rel="noopener"':''}>${rec?t('再玩一次','Replay'):t('去玩','Play')} ${url?'↗':'→'}</a>
  ${url?`<form data-log="${id}"><input aria-label="${name(id)}" maxlength="34" placeholder="${t('填入你的结局','Enter your ending')}" required><button>${t('盖章','Stamp')}</button></form>`:''}
- ${rec?.title?`<div class="extras"><button data-export="${id}">${t('存卡','Save')}</button><button data-invite="${id}">${t('挑战好友','Invite')}</button></div><output></output>`:''}</article>`
+ ${rec?.title?`<div class="extras"><button data-export="${id}">${t('看结果卡','View card')}</button><button data-invite="${id}">${t('挑战好友','Invite')}</button></div><output></output>`:''}</article>`
  }).join('')}</div></section>`
 }
 function updateHeader(){
@@ -175,7 +177,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='book'){location.href='/?passport=1&lang='+(en()?'en':'zh');return}
  if(b.id==='shuffle'){
- const all=items.slice(0,13).filter(r=>!filter||r[1]===filter),seen=records(),fresh=all.filter(r=>!seen[r[0]]),pool=fresh.length?fresh:all;
+ const all=items.filter(r=>!r[7]).filter(r=>!filter||r[1]===filter),seen=records(),fresh=all.filter(r=>!seen[r[0]]),pool=fresh.length?fresh:all;
  location.href=link(pool[Math.floor(Math.random()*pool.length)][0]);return
  }
  if(b.dataset.moodpick){
@@ -186,9 +188,10 @@ document.addEventListener('click',async e=>{
  }
  const id=b.dataset.export||b.dataset.invite;if(!id)return;
  const out=b.closest('article,.reward').querySelector('output'),r=records()[id];
+ if(!r){out.textContent=t('本地记录已清除，请重新玩一局。','This stamp was cleared. Replay to restore it.');return}
  if(b.dataset.invite){
  const url=new URL(link(id),location.origin).href;
- const msg=name(id)+' · '+r.title+(r.detail?' · '+r.detail:'')+'\n'+t('换你了，看看咱俩是不是一个路数。','Your turn! Do we get the same ending?');
+ const msg=name(id)+' · '+r.title+(r.detail?' · '+r.detail:'')+(r.bonus?t('　★ 我解锁了隐藏结局',' ★ I found a secret ending'):'')+'\n'+t('换你了，看看咱俩是不是一个路数。','Your turn! Do we get the same ending?');
  try{if(navigator.share){await navigator.share({title:name(id),text:msg,url});return}
  await navigator.clipboard.writeText(msg+'\n'+url);out.textContent=t('挑战链接已复制，发给朋友吧。','Invitation copied.')}
  catch(err){if(err.name!=='AbortError')out.textContent=msg+' '+url}return
@@ -206,7 +209,7 @@ async function exportCard(id,r){
  x.fillStyle=color;x.font='bold '+size+'px '+family;x.textAlign=align;x.fillText(s,left,y,max)
  }
  rect(0,0,900,1200,'#f1e5cd');rect(26,26,848,1148,ink);rect(33,33,834,1134,paper);
- label('BETTY&#39;S  OFFICE ARCADE',96,48,red,785,450,'center','Georgia');
+ label("BETTY'S  OFFICE ARCADE" ,96,48,red,785,450,'center','Georgia');
  label(name(id),152,32);
  const animal=id==='animal',classic=['ladder','hero','survivor'].includes(id);
  const ending=r.ending||'0';
@@ -225,9 +228,9 @@ async function exportCard(id,r){
  if(id==='survivor'){rect(358,316,184,184,paper);label(r.icon||'🎭',458,125)}
  }
  label(r.title,723,58,red);
- label(r.detail||t('本局结局','FINAL RESULT'),779,30);
+ label(r.detail||t('打工人护照 · 第 ','PASSPORT · NO. ')+String(items.indexOf(row(id))+1).padStart(2,'0'),779,28);
  label(quips[id]?t(...quips[id]):r.quote,844,32,ink,760);
- if(r.bonus)label('★ '+t('隐藏结局','Secret ending')+' · '+r.bonus,908,30,red);
+ if(r.bonus)label('★ '+(id==='calendar'?t('隐藏结局已解锁','Secret ending unlocked'):t('隐藏结局 · ','Secret ending · ')+r.bonus),908,30,red);
  rect(65,940,770,4,ink);
  label(t('轮到你了，扫码来一局。','Scan to play your round.'),1034,35,ink,550,80,'left');
  label('不想开会的Betty   /   OFFICE ARCADE',1096,23,red,548,80,'left');
@@ -241,8 +244,10 @@ async function exportCard(id,r){
  const close=document.createElement('button');
  close.textContent=t('关闭','Close');close.onclick=()=>preview.close();
  a.className='btn';a.textContent=t('下载图片','Download');
+ const boss=document.createElement('button');boss.textContent=t('老板来了','Boss key');
+ boss.onclick=()=>{preview.close();disguise()};
  const hint=document.createElement('p');hint.textContent=t('手机也可以长按图片保存','On mobile, hold the image to save.');
- preview.append(pic,hint,a,close);
+ preview.append(pic,hint,a,close,boss);
  preview.onclose=()=>{URL.revokeObjectURL(a.href);preview.remove()};
  document.body.append(preview);preview.showModal()
 }
